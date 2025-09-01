@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: docker.io/library/postgres
+    container_name: mfpg
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: mfuser
+      POSTGRES_PASSWORD: mfuser123
+      POSTGRES_DB: mutualfund_db
+    networks:
+      - demo-network
+
+  adminer:
+    image: docker.io/library/adminer
+    container_name: mfadminer
+    restart: always
+    ports:
+      - "8080:8080"
+    networks:
+      - demo-network
+
+networks:
+  demo-network:
+    external: true
+
+
+
+# podman-compose -f your-compose-file.yml up -d
